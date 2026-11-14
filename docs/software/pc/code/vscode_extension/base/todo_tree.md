@@ -1,5 +1,6 @@
 ---
-disabled: true
+disabled:
+  message: 项目长时间未更新, 新版本报错
 layout: resource
 title: Todo Tree
 description: >-

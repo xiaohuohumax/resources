@@ -9,6 +9,7 @@ import yaml from 'js-yaml'
 import {
   isArticleView,
   isCollectionView,
+  isDisabled,
   isFolderView,
   isHomeView,
   isResourceView,
@@ -126,7 +127,7 @@ export function readView(filePath: string, rootFolder: string): View | undefined
     const isFolder = isView(data) && isFolderView(data)
     const collectionId = tryReadCollectionId(filePath, rootFolder, isFolder)
     const pathname = filePath2Pathname(filePath, rootFolder)
-    // if (data.disabled === true) {
+    // if (isDisabled(data)) {
     //   return
     // }
     const core: ViewCore = {
@@ -188,7 +189,7 @@ export function readViews(rootFolder: string): View[] {
 
 function syncAllChildrenDisabled(views: View[]) {
   const childrenMap = view2CollectionChildrenMap(views)
-  const disabledCollectionIds = views.filter(v => isCollectionView(v) && v.disabled === true).map(v => v.id)
+  const disabledCollectionIds = views.filter(v => isCollectionView(v) && isDisabled(v)).map(v => v.id)
   while (disabledCollectionIds.length > 0) {
     const first = disabledCollectionIds.shift()!
     for (const view of childrenMap[first]) {
@@ -268,14 +269,14 @@ export function view2CollectionChildrenMap(views: View[]): CollectionChildrenMap
 
 function findTopViews(views: View[]): View[] {
   const homeView = views.find(v => isHomeView(v))
-  return homeView ? sortViews(views.filter(v => v.collectionId === homeView.id && v.disabled !== true)) : []
+  return homeView ? sortViews(views.filter(v => v.collectionId === homeView.id && !isDisabled(v))) : []
 }
 
 export function view2Nav(views: View[]): DefaultTheme.NavItem[] {
   const topViews = findTopViews(views)
   const collectionChildrenMap = view2CollectionChildrenMap(views)
   return topViews.map((view) => {
-    const items = sortViews(collectionChildrenMap[view.id].filter(v => v.disabled !== true)).map((view) => {
+    const items = sortViews(collectionChildrenMap[view.id].filter(v => !isDisabled(v))).map((view) => {
       return {
         text: view.title,
         link: view.pathname,
@@ -329,7 +330,7 @@ export function view2CollectionStatMap(views: View[]): CollectionStatMap {
   }
 
   for (const view of views) {
-    if (view.disabled === true) {
+    if (isDisabled(view)) {
       continue
     }
     const stat: CollectionStat = {

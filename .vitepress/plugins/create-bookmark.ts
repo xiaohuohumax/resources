@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { useDebounceFn } from '@vueuse/core'
 import { Builder } from '@xiaohuohumax/bookmark'
-import { isArticleView, isCollectionView, isHomeView, isResourceView } from '../theme/view'
+import { isArticleView, isCollectionView, isDisabled, isHomeView, isResourceView } from '../theme/view'
 import { readViews, view2CollectionChildrenMap } from '../util'
 
 export interface Options {
@@ -29,7 +29,7 @@ export default function (options: Options): Plugin {
     }
 
     for (const view of children) {
-      if (view.disabled === true) {
+      if (isDisabled(view)) {
         continue
       }
       if (isCollectionView(view)) {

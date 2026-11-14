@@ -2,6 +2,9 @@ import type { DefaultTheme } from 'vitepress'
 
 export interface ThemeConfig extends Omit<DefaultTheme.Config, 'nav' | 'sidebar' | 'footer'> {
   view: {
+    disabled: {
+      title: string
+    }
     resource: {
       descriptionLabel: string
       linkLabel: string

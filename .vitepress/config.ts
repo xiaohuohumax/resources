@@ -92,6 +92,9 @@ export default defineConfig<ThemeConfig>({
     logo: '/logo.svg',
     socialLinks: [{ icon: 'github', link: repo }],
     view: {
+      disabled: {
+        title: '已屏蔽',
+      },
       resource: {
         linkLabel: '资源链接',
         descriptionLabel: '资源描述',

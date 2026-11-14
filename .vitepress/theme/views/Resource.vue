@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ResourceView } from '../view'
 import VPDoc from '@vitepress-components/VPDoc.vue'
+import RDisabled from '../components/RDisabled.vue'
 import RFavorite from '../components/RFavorite.vue'
 import { useView } from '../composables/view'
 
@@ -24,6 +25,7 @@ function handleTagClick(tag: string) {
           <RTitle />
           <RTags :tags="view.tags" @tag-click="handleTagClick" />
           <RBreadcrumbs :view="view" />
+          <RDisabled />
           <RLinks />
           <RDescription />
         </div>

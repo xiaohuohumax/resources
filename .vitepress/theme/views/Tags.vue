@@ -4,7 +4,7 @@ import { views } from 'virtual:views'
 import REmpty from '../components/REmpty.vue'
 import { useQuery } from '../composables/query'
 import { useTheme } from '../composables/theme'
-import { hasTags } from '../view'
+import { hasTags, isDisabled } from '../view'
 
 const params = useQuery<{ tag?: string, search?: string }>()
 const theme = useTheme()
@@ -15,7 +15,7 @@ onMounted(() => inputElement.value?.focus())
 const tagMap = computed(() => {
   const tagMap = new Map<string, View[]>()
   for (const view of views) {
-    if (view.disabled === true) {
+    if (isDisabled(view)) {
       continue
     }
     if (hasTags(view)) {

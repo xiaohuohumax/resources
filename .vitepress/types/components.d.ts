@@ -18,6 +18,7 @@ declare module 'vue' {
     RBackground: typeof import('./../theme/components/RBackground.vue')['default']
     RBreadcrumbs: typeof import('./../theme/components/RBreadcrumbs.vue')['default']
     RDescription: typeof import('./../theme/components/RDescription.vue')['default']
+    RDisabled: typeof import('./../theme/components/RDisabled.vue')['default']
     REmpty: typeof import('./../theme/components/REmpty.vue')['default']
     Resource: typeof import('./../theme/views/Resource.vue')['default']
     RFavorite: typeof import('./../theme/components/RFavorite.vue')['default']

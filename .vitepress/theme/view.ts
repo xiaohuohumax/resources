@@ -1,7 +1,11 @@
 import type { DefaultTheme } from 'vitepress'
 
+export interface Disabled {
+  message: string
+}
+
 export interface ViewCore {
-  disabled?: boolean
+  disabled?: boolean | Disabled
   order: number
   id: string
   collectionId: string
@@ -140,4 +144,9 @@ export type FuncView = TagsView | FavoritesView
 export function isFuncView(view: View) {
   return view.layout === 'tags'
     || view.layout === 'favorites'
+}
+
+export function isDisabled(view: View): view is View & { disabled: true | Disabled } {
+  return view.disabled === true
+    || (typeof view.disabled === 'object' && typeof view.disabled.message === 'string')
 }
